@@ -1,8 +1,6 @@
----
-
 ### Support the Project
 
-[⭐ Star SeoKit on GitHub](https://github.com/larament/seokit) if you find it useful. It helps more Laravel developers discover the package.
+⭐ [Star SeoKit on GitHub](https://github.com/larament/seokit) if you find it useful. It helps more Laravel developers discover the package.
 
 ### Need Custom Laravel SEO Work?
 
