@@ -1,3 +1,5 @@
+# SeoKit Wiki
+
 SeoKit is a Laravel SEO package for generating:
 
 - Meta tags
@@ -8,10 +10,27 @@ SeoKit is a Laravel SEO package for generating:
 For most projects, the flow is simple:
 
 1. Install the package.
-2. Add `@seoKit` blade directive to your layout.
-3. Set metadata in your controller with the `SeoKit` facade.
+2. Add `@seoKit` to your layout.
+3. Set metadata in your controller, service, or model.
 
-## Basic example
+## Quick Start
+
+Install the package:
+
+```bash
+composer require larament/seokit
+php artisan seokit:install
+```
+
+Render SeoKit in your layout:
+
+```blade
+<head>
+    @seoKit
+</head>
+```
+
+Set page metadata:
 
 ```php
 use Larament\SeoKit\Facades\SeoKit;
@@ -27,27 +46,51 @@ public function show(Post $post)
 }
 ```
 
-```blade
-<head>
-    @seoKit
-</head>
-```
+## Documentation
 
-## When to go deeper
+### Getting Started
 
-Use the lower-level APIs only when you need them:
+- [[Getting Started]]
+- [[Requirements]]
+- [[Installation]]
+- [[Configuration]]
 
-- `SeoKit::meta()` for meta-specific tags
-- `SeoKit::opengraph()` for social sharing tags
-- `SeoKit::twitter()` for Twitter cards
-- `SeoKit::jsonld()` for structured data
+### Core Concepts
 
-If your SEO data comes from models, use:
+- [[Core Concepts]]
+- [[Blade Directive]]
+- [[SeoKit Facade]]
 
-- `HasSeo` to store it in a related table
-- `HasSeoData` to compute it from model attributes
+### Advanced SEO Management
 
-## Typical usage patterns
+- [[Advanced SEO Management]]
+- [[Meta Tags]]
+- [[Open Graph]]
+- [[Twitter Cards]]
+- [[JSON-LD Structured Data]]
+
+### Database-Backed SEO
+
+- [[Database-Backed SEO]]
+- [[HasSeo Trait]]
+- [[HasSeoData Trait]]
+- [[Cornerstone Content and Updates]]
+- [[Caching Behavior]]
+
+### Cookbooks and Examples
+
+- [[Cookbooks and Examples]]
+- [[Blog Post Example]]
+- [[E-commerce Product Example]]
+- [[Homepage and Organization Schema Example]]
+
+### Reference
+
+- [[Reference]]
+- [[Changelog]]
+- [[License]]
+
+## Typical Usage Patterns
 
 SeoKit works well in three common setups:
 
@@ -55,30 +98,8 @@ SeoKit works well in three common setups:
 2. Eloquent models with a related SEO record stored in the database.
 3. Eloquent models that derive SEO data from existing attributes.
 
-## Defaults matter
+## Important Details
 
-SeoKit applies configuration defaults as soon as the manager is created. That means a page can already have:
-
-- A title
-- A canonical URL
-- A robots tag
-- Open Graph defaults such as site name, type, locale, and URL
-- Twitter defaults such as card type, site handle, and creator handle
-- Optional default JSON-LD
-
-That default-first behavior is useful, but it also means later calls override earlier values inside the same request.
-
-## Good fit
-
-Use SeoKit when you want:
-
-- One package for standard SEO output and social preview metadata
-- A consistent API across Blade views, controllers, and models
-- Database-backed SEO for content-heavy applications
-- Structured data without wiring script tags manually
-
-## A few important details
-
-- The Blade directive supports minified output: `@seoKit(true)`.
+- `@seoKit(true)` renders minified output.
 - If the current route uses Inertia middleware, SeoKit adds the `inertia` attribute to the rendered `<title>` tag.
-- When `auto_title_from_url` is enabled, the package infers a title from the last URL segment if you have not explicitly set one.
+- If `auto_title_from_url` is enabled, SeoKit can infer a title from the last URL segment when one is not set manually.

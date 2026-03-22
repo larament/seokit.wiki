@@ -1,14 +1,14 @@
-## Installation
+# Installation
 
-Install the package with Composer:
+Install SeoKit with Composer:
 
 ```bash
 composer require larament/seokit
 ```
 
-SeoKit uses Laravel package discovery, so no manual provider registration is needed.
+SeoKit uses Laravel package discovery, so no manual service provider registration is needed.
 
-## Quick setup
+## Quick Setup
 
 SeoKit ships with an install command that publishes the config and migration:
 
@@ -16,7 +16,7 @@ SeoKit ships with an install command that publishes the config and migration:
 php artisan seokit:install
 ```
 
-Then add the directive to your main layout:
+Add the directive to your main layout:
 
 ```blade
 <head>
@@ -24,7 +24,7 @@ Then add the directive to your main layout:
 </head>
 ```
 
-And set a title in any controller:
+Set a title in any controller:
 
 ```php
 use Larament\SeoKit\Facades\SeoKit;
@@ -32,11 +32,11 @@ use Larament\SeoKit\Facades\SeoKit;
 SeoKit::title('Welcome');
 ```
 
-That is enough to get your first working output.
+That is enough to get working SEO output.
 
-## Manual setup
+## Manual Setup
 
-If you prefer explicit control, publish the files yourself:
+If you want explicit control over published files:
 
 ```bash
 php artisan vendor:publish --tag="seokit-config"
@@ -44,7 +44,7 @@ php artisan vendor:publish --tag="seokit-migrations"
 php artisan migrate
 ```
 
-## Quick verification
+## Quick Verification
 
 Create a test route:
 
@@ -61,12 +61,12 @@ Route::get('/docs', function () {
 
 If the page renders a `<title>` tag, SeoKit is working.
 
-## When you can skip migrations
+## When You Can Skip Migrations
 
 You can skip the migration if you only want:
 
-- the facade API
-- the Blade directive
+- The facade API
+- The Blade directive
 - Open Graph, Twitter, and JSON-LD helpers
 
 You only need the migration for the `HasSeo` trait.
