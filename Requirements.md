@@ -1,4 +1,4 @@
-## Requirements
+## SeoKit Requires
 
 - PHP `8.3+`
 - Laravel `11+`
